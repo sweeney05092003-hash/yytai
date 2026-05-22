@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埔心鄰長 太平山觀摩活動小幫手</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", -apple-system, sans-serif;
+            background-color: #f4f6f9;
+            font-size: 1.1rem;
+        }
+        .header-banner {
+            background: linear-gradient(135deg, #1e7e34, #28a745);
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            border-bottom: 4px solid #ffc107;
+        }
+        .nav-pills .nav-link {
+            color: #333;
+            font-weight: bold;
+            background-color: #fff;
+            margin: 5px;
+            border: 1px solid #ddd;
+            font-size: 1.1rem;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: none;
+        }
+        .card-header {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .notice-box {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            color: #856404;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .timeline-item {
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            position: relative;
+            background: #fff;
+            margin-bottom: 12px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .timeline-time {
+            font-weight: bold;
+            color: #1e7e34;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .timeline-title {
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: #212529;
+            margin-bottom: 5px;
+        }
+        .timeline-detail-list {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+            font-size: 1.05rem;
+            color: #495057;
+            list-style-type: square;
+        }
+        .timeline-detail-list li {
+            margin-bottom: 4px;
+        }
+        .highlight-search {
+            background-color: #ffeb3b !important;
+            font-weight: bold;
+            color: #000 !important;
+            border: 2px solid #ff9800 !important;
+        }
+        .bus-layout {
+            background-color: #e9ecef;
+            padding: 20px 15px;
+            border-radius: 15px;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+        .seat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .seat-pair {
+            display: flex;
+            gap: 8px;
+        }
+        .seat {
+            width: 90px;
+            height: 52px;
+            background-color: #fff;
+            border: 2px solid #6c757d;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .seat.door { background-color: #17a2b8; color: white; border-color: #17a2b8; width: 60px; height: 45px; font-size: 0.85rem; }
+        .seat.em-door { background-color: #dc3545; color: white; border-color: #dc3545; width: 60px; height: 45px; font-size: 0.85rem; }
+        .seat.empty { background-color: transparent; border: 2px dashed #ccc; color: #ccc; }
+        .search-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background-color: #f4f6f9;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-banner">
+    <h2><i class="fa-solid fa-mountain-sun"></i> 埔心里鄰長觀摩活動</h2>
+    <h5 class="mb-0">宜蘭太平山、翠峰湖、鳳梨屋二日遊</h5>
+    <small>出發日期：115年5月29日、30日 (星期五、六)</small>
+</div>
+
+<div class="container mt-3 mb-5">
+    
+    <div class="notice-box">
+        <i class="fa-solid fa-circle-exclamation"></i> 貼心提醒：第二天請穿著【團體服】！請記得攜帶：暈車藥、口罩、健保卡、陽傘、帽子。
+    </div>
+
+    <div class="search-sticky">
+        <div class="input-group">
+            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+            <input type="text" id="nameSearch" class="form-control form-control-lg" placeholder="輸入名字快速查找位置..." oninput="searchName()">
+            <button class="btn btn-secondary" onclick="clearSearch()">清除</button>
+        </div>
+    </div>
+
+    <ul class="nav nav-pills nav-fill my-3" id="tourTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="schedule-tab" data-bs-toggle="pill" data-bs-target="#schedule" type="button" role="tab" aria-controls="schedule" aria-selected="true"><i class="fa-solid fa-calendar-days"></i> 行程</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="bus-tab" data-bs-toggle="pill" data-bs-target="#bus" type="button" role="tab" aria-controls="bus" aria-selected="false"><i class="fa-solid fa-bus"></i> 遊覽車</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="restaurant-tab" data-bs-toggle="pill" data-bs-target="#restaurant" type="button" role="tab" aria-controls="restaurant" aria-selected="false"><i class="fa-solid fa-utensils"></i> 桌次</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="room-tab" data-bs-toggle="pill" data-bs-target="#room" type="button" role="tab" aria-controls="room" aria-selected="false"><i class="fa-solid fa-hotel"></i> 房間</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="tourTabContent">
+        
+        <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+            <div class="card">
+                <div class="card-header bg-success text-white"><i class="fa-solid fa-sun"></i> 第一天：115/5/29 (星期五)</div>
+                <div class="card-body">
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-time">06:15</span>
+                        <div class="timeline-title"><span class="badge bg-danger">土地公廟 集合</span></div>
+                        <ul class="timeline-detail-list">
+                            <li>請各位鄰長、志工準時抵達土地公廟集合。</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">06:30</span>
+                        <div class="timeline-title"><span class="badge bg-primary">里辦公處 出發</span></div>
+                        <ul class="timeline-detail-list">
+                            <li>準時發車，沿途欣賞國道優美風光。</li>
+                            <li>車上安排<strong>卡拉OK歡唱</strong>與熱門影片欣賞。</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">上午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-map-pin text-success"></i> 經頭城休息區 ➔ 至英士休息站</div>
+                        <ul class="timeline-detail-list">
+                            <li>於英士休息站轉搭 <strong>9人座接駁車</strong> 前往主要景點。</li>
+                            <li>探訪<strong>【見晴懷古步道】</strong>：新闢人車分道長約 1.3 公里，平緩好走，步行時間約 20-25 分鐘，飽覽懷舊鐵道與雲霧美景。</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">中午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-utensils text-danger"></i> 翠峰湖畔享用便當</div>
+                        <ul class="timeline-detail-list">
+                            <li>前往台灣最大高山湖泊<strong>【翠峰湖】</strong>（海拔 1,840 公尺）。</li>
+                            <li>此處晨昏變化萬千，四季風情各異。</li>
+                            <li><strong>用餐安排：</strong>於山上輕鬆享用美味便當。</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">下午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-tree text-success"></i> 太平山國家森林遊樂區</div>
+                        <ul class="timeline-detail-list">
+                            <li>漫步於林木蓊鬱、群山青翠的園區，享受充沛的<strong>芬多精與陰離子</strong>。</li>
+                            <li><strong class="text-danger">※ 蹦蹦車重要說明：</strong>需現場排隊購票（規定限制1人最多買10張），現場若有票即安排搭乘，無票則改為自由漫步行程，敬請見諒。</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">晚上</span>
+                        <div class="timeline-title"><i class="fa-solid fa-moon text-primary"></i> 沿途下山 ➔ 入住【英仕山莊】</div>
+                        <ul class="timeline-detail-list">
+                            <li><strong>晚餐盛宴：</strong>山莊內享用澎湃桌菜（10人一桌，每桌附贈2瓶飲料）。</li>
+                            <li><strong>晚間活動：</strong>晚餐後特別安排<strong>卡拉OK歡唱時間</strong>，並貼心招待<strong>美味點心</strong>！</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-info text-dark"><i class="fa-solid fa-cloud-sun"></i> 第二天：115/5/30 (星期六)</div>
+                <div class="card-body">
+                    
+                    <div class="notice-box py-1 px-2 mb-3"><i class="fa-solid fa-shirt"></i> 服裝提醒：今天請大家務必穿著【團體服】唷！</div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">07:00</span>
+                        <div class="timeline-title"><i class="fa-solid fa-bell text-warning"></i> 晨喚、享用早餐</div>
+                        <ul class="timeline-detail-list">
+                            <li>早安！請至山莊 1 樓餐廳享用豐盛
