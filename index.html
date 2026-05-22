@@ -26,11 +26,19 @@
             margin: 5px;
             border: 1px solid #ddd;
             font-size: 1.1rem;
+            cursor: pointer;
         }
         .nav-pills .nav-link.active {
             background-color: #28a745;
             color: white;
             border-color: #28a745;
+        }
+        /* 控制分頁顯示與隱藏 */
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
         }
         .card {
             border-radius: 12px;
@@ -155,41 +163,41 @@
     </div>
 
     <ul class="nav nav-pills nav-fill my-3" id="tourTab" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="schedule-tab" data-bs-toggle="pill" data-bs-target="#schedule" type="button" role="tab" aria-controls="schedule" aria-selected="true"><i class="fa-solid fa-calendar-days"></i> 行程</button>
+        <li class="nav-item">
+            <button class="nav-link active" id="btn-schedule" onclick="switchTab('schedule')"><i class="fa-solid fa-calendar-days"></i> 行程</button>
         </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="bus-tab" data-bs-toggle="pill" data-bs-target="#bus" type="button" role="tab" aria-controls="bus" aria-selected="false"><i class="fa-solid fa-bus"></i> 遊覽車</button>
+        <li class="nav-item">
+            <button class="nav-link" id="btn-bus" onclick="switchTab('bus')"><i class="fa-solid fa-bus"></i> 遊覽車</button>
         </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="restaurant-tab" data-bs-toggle="pill" data-bs-target="#restaurant" type="button" role="tab" aria-controls="restaurant" aria-selected="false"><i class="fa-solid fa-utensils"></i> 桌次</button>
+        <li class="nav-item">
+            <button class="nav-link" id="btn-restaurant" onclick="switchTab('restaurant')"><i class="fa-solid fa-utensils"></i> 桌次</button>
         </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="room-tab" data-bs-toggle="pill" data-bs-target="#room" type="button" role="tab" aria-controls="room" aria-selected="false"><i class="fa-solid fa-hotel"></i> 房間</button>
+        <li class="nav-item">
+            <button class="nav-link" id="btn-room" onclick="switchTab('room')"><i class="fa-solid fa-hotel"></i> 房間</button>
         </li>
     </ul>
 
     <div class="tab-content" id="tourTabContent">
         
-        <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+        <div class="tab-pane active" id="schedule">
             <div class="card">
-                <div class="card-header bg-success text-white"><i class="fa-solid fa-sun"></i> 第一天：115/5/29 (星期五)</div>
+                <div class="card-header bg-success text-white"><i class="fa-solid fa-sun"></i> 第一天：115/5/29 (星期五) [cite: 1]</div>
                 <div class="card-body">
                     
                     <div class="timeline-item">
                         <span class="timeline-time">06:15</span>
-                        <div class="timeline-title"><span class="badge bg-danger">土地公廟 集合</span></div>
+                        <div class="timeline-title"><span class="badge bg-danger">土地公廟 集合</span> [cite: 2]</div>
                         <ul class="timeline-detail-list">
-                            <li>請各位鄰長、志工準時抵達土地公廟集合。</li>
+                            <li>請各位鄰長、志工準時抵達土地公廟集合。 [cite: 2]</li>
                         </ul>
                     </div>
 
                     <div class="timeline-item">
                         <span class="timeline-time">06:30</span>
-                        <div class="timeline-title"><span class="badge bg-primary">里辦公處 出發</span></div>
+                        <div class="timeline-title"><span class="badge bg-primary">里辦公處 出發</span> [cite: 1, 2]</div>
                         <ul class="timeline-detail-list">
-                            <li>準時發車，沿途欣賞國道優美風光。</li>
-                            <li>車上安排<strong>卡拉OK歡唱</strong>與熱門影片欣賞。</li>
+                            <li>準時發車，沿途欣賞國道優美風光。 [cite: 1]</li>
+                            <li>車上安排<strong>卡拉OK歡唱</strong>與熱門影片欣賞。 [cite: 1]</li>
                         </ul>
                     </div>
 
@@ -197,8 +205,8 @@
                         <span class="timeline-time">上午</span>
                         <div class="timeline-title"><i class="fa-solid fa-map-pin text-success"></i> 經頭城休息區 ➔ 至英士休息站</div>
                         <ul class="timeline-detail-list">
-                            <li>於英士休息站轉搭 <strong>9人座接駁車</strong> 前往主要景點。</li>
-                            <li>探訪<strong>【見晴懷古步道】</strong>：新闢人車分道長約 1.3 公里，平緩好走，步行時間約 20-25 分鐘，飽覽懷舊鐵道與雲霧美景。</li>
+                            <li>於英士休息站轉搭 <strong>9人座接駁車</strong> 前往主要景點。 [cite: 1]</li>
+                            <li>探訪<strong>【見晴懷古步道】</strong>：新闢人車分道長約 1.3 公里，平緩好走，步行時間約 20-25 分鐘，飽覽懷舊鐵道與雲霧美景。 [cite: 1]</li>
                         </ul>
                     </div>
 
@@ -206,9 +214,9 @@
                         <span class="timeline-time">中午</span>
                         <div class="timeline-title"><i class="fa-solid fa-utensils text-danger"></i> 翠峰湖畔享用便當</div>
                         <ul class="timeline-detail-list">
-                            <li>前往台灣最大高山湖泊<strong>【翠峰湖】</strong>（海拔 1,840 公尺）。</li>
-                            <li>此處晨昏變化萬千，四季風情各異。</li>
-                            <li><strong>用餐安排：</strong>於山上輕鬆享用美味便當。</li>
+                            <li>前往台灣最大高山湖泊<strong>【翠峰湖】</strong>（海拔 1,840 公尺）。 [cite: 1]</li>
+                            <li>此處晨昏變化萬千，四季風情各異。 [cite: 1]</li>
+                            <li><strong>用餐安排：</strong>於山上輕鬆享用美味便當。 [cite: 1]</li>
                         </ul>
                     </div>
 
@@ -216,8 +224,8 @@
                         <span class="timeline-time">下午</span>
                         <div class="timeline-title"><i class="fa-solid fa-tree text-success"></i> 太平山國家森林遊樂區</div>
                         <ul class="timeline-detail-list">
-                            <li>漫步於林木蓊鬱、群山青翠的園區，享受充沛的<strong>芬多精與陰離子</strong>。</li>
-                            <li><strong class="text-danger">※ 蹦蹦車重要說明：</strong>需現場排隊購票（規定限制1人最多買10張），現場若有票即安排搭乘，無票則改為自由漫步行程，敬請見諒。</li>
+                            <li>漫步於林木蓊鬱、群山青翠的園區，享受充沛的<strong>芬多精與陰離子</strong>。 [cite: 1]</li>
+                            <li><strong class="text-danger">※ 蹦蹦車重要說明：</strong>需現場排隊購票（規定限制1人最多買10張），現場若有票即安排搭乘，無票則改為自由漫步行程，敬請見諒。 [cite: 1]</li>
                         </ul>
                     </div>
 
@@ -225,8 +233,8 @@
                         <span class="timeline-time">晚上</span>
                         <div class="timeline-title"><i class="fa-solid fa-moon text-primary"></i> 沿途下山 ➔ 入住【英仕山莊】</div>
                         <ul class="timeline-detail-list">
-                            <li><strong>晚餐盛宴：</strong>山莊內享用澎湃桌菜（10人一桌，每桌附贈2瓶飲料）。</li>
-                            <li><strong>晚間活動：</strong>晚餐後特別安排<strong>卡拉OK歡唱時間</strong>，並貼心招待<strong>美味點心</strong>！</li>
+                            <li><strong>晚餐盛宴：</strong>山莊內享用澎湃桌菜（10人一桌，每桌附贈2瓶飲料）。 [cite: 1]</li>
+                            <li><strong>晚間活動：</strong>晚餐後特別安排<strong>卡拉OK歡唱時間</strong>，並貼心招待<strong>美味點心</strong>！ [cite: 1]</li>
                         </ul>
                     </div>
                     
@@ -234,13 +242,371 @@
             </div>
 
             <div class="card">
-                <div class="card-header bg-info text-dark"><i class="fa-solid fa-cloud-sun"></i> 第二天：115/5/30 (星期六)</div>
+                <div class="card-header bg-info text-dark"><i class="fa-solid fa-cloud-sun"></i> 第二天：115/5/30 (星期六) [cite: 1]</div>
                 <div class="card-body">
                     
-                    <div class="notice-box py-1 px-2 mb-3"><i class="fa-solid fa-shirt"></i> 服裝提醒：今天請大家務必穿著【團體服】唷！</div>
+                    <div class="notice-box py-1 px-2 mb-3"><i class="fa-solid fa-shirt"></i> 服裝提醒：今天請大家務必穿著【團體服】唷！ [cite: 2]</div>
 
                     <div class="timeline-item">
                         <span class="timeline-time">07:00</span>
                         <div class="timeline-title"><i class="fa-solid fa-bell text-warning"></i> 晨喚、享用早餐</div>
                         <ul class="timeline-detail-list">
-                            <li>早安！請至山莊 1 樓餐廳享用豐盛
+                            <li>早安！請至山莊 1 樓餐廳享用豐盛早餐，為今天補滿體力。 [cite: 1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">08:00</span>
+                        <div class="timeline-title"><i class="fa-solid fa-box-open text-secondary"></i> 準時退房</div>
+                        <ul class="timeline-detail-list">
+                            <li>請收拾好隨身行李，辦理退房，準時登上遊覽車出發。 [cite: 1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">上午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-water text-primary"></i> 九寮溪自然步道</div>
+                        <ul class="timeline-detail-list">
+                            <li>位於大同鄉，是一條非常平坦、適合全家大小一起散步的綠色生態步道。 [cite: 1]</li>
+                            <li>沿著清澈的九寮溪而建，水質極為清涼（源自雪山山脈）。 [cite: 1]</li>
+                            <li>終點可觀賞氣勢磅礴的<strong>九寮溪瀑布（戈霸瀑布）</strong>。 [cite: 1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">中午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-utensils text-danger"></i> 享用美味午餐</div>
+                        <ul class="timeline-detail-list">
+                            <li>下山後至在地餐廳享用精緻豐富的午餐桌菜。 [cite: 1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">下午</span>
+                        <div class="timeline-title"><i class="fa-solid fa-camera text-violet"></i> 網美必拍：鳳梨屋水上莊園</div>
+                        <ul class="timeline-detail-list">
+                            <li>超人氣打卡聖地！園區規劃得非常漂亮。 [cite: 1]</li>
+                            <li>包含著名的<strong>水濂瀑布鞦韆</strong>、<strong>浪漫月亮躺椅</strong>等特色場景，隨手拍都好看。 [cite: 1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-time">傍晚</span>
+                        <div class="timeline-title"><i class="fa-solid fa-house text-success"></i> 經雪山隧道 ➔ 快樂賦歸</div>
+                        <ul class="timeline-detail-list">
+                            <li>經雪山隧道北返，沿途安排享用美味晚餐。 [cite: 1]</li>
+                            <li>圓滿結束兩天一夜充實的觀摩活動，快樂回溫暖的家！ [cite: 1]</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="bus">
+            <div class="alert alert-secondary text-center fw-bold">遊覽車座位表 (42座 豪華座艙)</div>
+            <div class="bus-layout search-area">
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat bg-light text-muted" style="border:none;"></div>
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">盧宜芳</span></div> [cite: 2]
+                        <div class="seat door">前門</div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">劉玉田</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">呂燕玉</span><br><small class="text-danger">(素)</small></div> [cite: 2, 3]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">游源隆</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">盧宜芳</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">蔡美足</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">胡玉蓮</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李傳培</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">賴矜桂</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李鳳玉</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">毛瑜琳</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">郭秋雪</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">戴美菊</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李碧雲</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">郭秀霞</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李玉貴</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">呂學修</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat empty"></div>
+                        <div class="seat empty"></div>
+                    </div>
+                    <div>
+                        <div class="seat em-door">安全門</div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat door">後門</div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">游素月</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">廖又賢</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">張舟輕</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">陳正則</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">王文亮</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">鄭淑娟</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">張遠福</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">傅新媚</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">游宏鈞</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">黃家羚</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李政益</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">王富美</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">詹翠翠</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">游獲廣</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">游源和</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">邱明瑞</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李應章</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">簡松勇</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat bg-light text-muted" style="border:none;"></div>
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">倪惠英</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">呂雅筑</span></div> [cite: 2]
+                    </div>
+                </div>
+
+                <div class="seat-row">
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">沈原祿</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">沈睿恩</span></div> [cite: 2]
+                    </div>
+                    <div class="seat-pair">
+                        <div class="seat"><span class="name-cell">李政村</span></div> [cite: 2]
+                        <div class="seat"><span class="name-cell">黃慧俊</span></div> [cite: 2]
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="tab-pane" id="restaurant">
+            <div class="alert alert-warning text-dark text-center fw-bold"><strong>素食人員提醒：</strong>呂燕玉 乙位（安排於第三桌隨桌） [cite: 3]</div>
+            <div class="row g-3 search-area">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-success h-100">
+                        <div class="card-header bg-success text-white text-center">第一桌 [cite: 3]</div>
+                        <ul class="list-group list-group-flush text-center fw-bold">
+                            <li class="list-group-item"><span class="name-cell">游源隆</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">盧宜芳</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">張舟輕</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">陳正則</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">張遠福</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">傅新媚</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">王文亮</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">鄭淑娟</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">簡松勇</span></li> [cite: 3]
+                            <li class="list-group-item bg-light text-muted" style="min-height: 49px;">（空位）</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-primary h-100">
+                        <div class="card-header bg-primary text-white text-center">第二桌 [cite: 3]</div>
+                        <ul class="list-group list-group-flush text-center fw-bold">
+                            <li class="list-group-item"><span class="name-cell">李傳培</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">賴矜桂</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李政村</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">黃慧俊</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李玉貴</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">呂學修</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李政益</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">王富美</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">沈原祿</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">沈睿恩</span></li> [cite: 3]
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-info h-100">
+                        <div class="card-header bg-info text-dark text-center">第三桌 [cite: 3]</div>
+                        <ul class="list-group list-group-flush text-center fw-bold">
+                            <li class="list-group-item"><span class="name-cell">倪惠英</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">呂雅筑</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李應章</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">游素月</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">廖又賢</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">劉玉田</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李碧雲</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">郭秀霞</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">郭秋雪</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">戴美菊</span></li> [cite: 3]
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-warning h-100">
+                        <div class="card-header bg-warning text-dark text-center">第四桌 [cite: 3]</div>
+                        <ul class="list-group list-group-flush text-center fw-bold">
+                            <li class="list-group-item"><span class="name-cell">游源和</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">邱明瑞</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">游獲廣</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">詹翠翠</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">游宏鈞</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">黃家羚</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">蔡美足</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">胡玉蓮</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">李鳳玉</span></li> [cite: 3]
+                            <li class="list-group-item"><span class="name-cell">毛瑜琳</span></li> [cite: 3]
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane" id="room">
+            <div class="alert alert-success text-center">住宿：英仕山莊 房間分配表 [cite: 4]</div>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 search-area">
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">游源隆</span> ＆ <span class="name-cell">盧宜芳</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">張舟輕</span> ＆ <span class="name-cell">陳正則</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">張遠福</span> ＆ <span class="name-cell">傅新媚</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">王文亮</span> ＆ <span class="name-cell">鄭淑娟</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">簡松勇</span> ＆ <span class="name-cell">李應章</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李傳培</span> ＆ <span class="name-cell">賴矜桂</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李政村</span> ＆ <span class="name-cell">黃慧俊</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李玉貴</span> ＆ <span class="name-cell">呂學修</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">呂燕玉</span> ＆ <span class="name-cell">劉玉田</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">沈原祿</span> ＆ <span class="name-cell">沈睿恩</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">倪惠英</span> ＆ <span class="name-cell">呂雅筑</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">游素月</span> ＆ <span class="name-cell">廖又賢</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李政益</span> ＆ <span class="name-cell">王富美</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李碧雲</span> ＆ <span class="name-cell">郭秀霞</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">郭秋雪</span> ＆ <span class="name-cell">戴美菊</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">游源和</span> ＆ <span class="name-cell">邱明瑞</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">游獲廣</span> ＆ <span class="name-cell">詹翠翠</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">游宏鈞</span> ＆ <span class="name-cell">黃家羚</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">蔡美足</span> ＆ <span class="name-cell">胡玉蓮</span></div></div></div> [cite: 4]
+                <div class="col"><div class="card h-100"><div class="card-body text-center fw-bold text-dark d-flex align-items-center justify-content-center"><span class="name-cell">李鳳玉</span> ＆ <span class="name-cell">毛瑜琳</span></div></div></div> [cite: 4]
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // 獨立不鎖死之分頁切換邏輯
+    function switchTab(tabId) {
+        // 隱藏所有面板
+        var panes = document.querySelectorAll('.tab-pane');
+        panes.forEach(function(pane) {
+            pane.classList.remove('active');
+        });
+
+        // 取消所有按鈕的 active 狀態
+        var buttons = document.querySelectorAll('.nav-link');
+        buttons.forEach(function(btn) {
+            btn.classList.remove('active');
+        });
+
+        // 顯示指定的面板與高亮對應按鈕
+        var targetPane = document.getElementById(tabId);
+        if (targetPane) {
+            targetPane.classList.add('active');
+        }
+        
+        var targetBtn = document.getElementById('btn-' + tabId);
+        if (targetBtn) {
+            targetBtn.classList.add('active');
+        }
+    }
+
+    // 姓名精準搜尋功能
+    function searchName() {
+        var input = document.getElementById("nameSearch").value.trim();
+        
+        var activeHighlights = document.querySelectorAll(".highlight-search");
+        activeHighlights.forEach(function(el) {
+            el.classList.remove("highlight-search");
+        });
+
+        if (input === "") return;
+
+        var nameCells = document.querySelectorAll(".name-cell");
+        
+        nameCells.forEach(function(cell) {
+            if (cell) {
+                var text = cell.innerText || cell.textContent || "";
+                if (text && text.indexOf(input) !== -1) {
+                    cell.classList.add("highlight-search");
+                }
+            }
+        });
+    }
+
+    function clearSearch() {
+        document.getElementById("nameSearch").value = "";
+        searchName();
+    }
+</script>
+
+</body>
+</html>
